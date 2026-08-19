@@ -9,7 +9,7 @@ endif()
 
 if(UNIX)
 	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
-	set(QT_INCLUDE "/usr/include/x86_64-linux-gnu/qt5")
+	set(QT_INCLUDE "/usr/include/x86_64-linux-gnu/qt6")
 endif()
 
 if(WIN32)
@@ -89,10 +89,12 @@ set(SRC
 	Zoo.h
 	Zoo.cpp)
 
-find_package(Qt5 REQUIRED COMPONENTS Widgets Core Gui)
-	
+find_package(Qt6 REQUIRED COMPONENTS Widgets Core Gui)
+find_package(Qt6 REQUIRED COMPONENTS Quick)
+
 add_executable(qttest ${SRC} res/zoo_textures.qrc)
-target_link_libraries(qttest PRIVATE Qt5::Widgets Qt5::Core Qt5::Gui)
+target_link_libraries(qttest PRIVATE Qt6::Widgets Qt6::Core Qt6::Gui)
+target_link_libraries(qttest PRIVATE Qt6::Quick)
 target_include_directories(qttest PRIVATE ${QT_INCLUDE} ${QT_INCLUDE}/QtWidgets ${QT_INCLUDE}/QtGui ${QT_INCLUDE}/QtCore)
 
 

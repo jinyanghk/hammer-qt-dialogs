@@ -206,7 +206,7 @@ QGroupBox *CFaceEditMaterialTab::addJustifyBox()
 {
 	auto pJustifyBox = new QGroupBox( tr( "Justify" ), this );
 	auto pJustifyBoxLayout = new QVBoxLayout( pJustifyBox );
-	pJustifyBoxLayout->setMargin( 2 );
+	pJustifyBoxLayout->setContentsMargins( 2 , 2 , 2, 2);
 
 	auto pJustifyButtonsLayout = new QHBoxLayout( this );
 	auto pLButton = new QPushButton( "L", this );

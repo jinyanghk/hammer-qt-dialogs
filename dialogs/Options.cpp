@@ -9,6 +9,7 @@
 #include <QDialogButtonBox>
 #include <QColorDialog>
 #include <QPainter>
+#include <QRandomGenerator>
 
 #include <QDebug>
 
@@ -808,7 +809,7 @@ CColorBox::CColorBox( QWidget *pParent, const QString &label ) :
 	m_pButton->setFixedWidth( 25 );
 
 	// FOR DEBUG
-	setColor( QColor( qrand() % 255, qrand() % 255, qrand() % 255 ) );
+	setColor( QColor( QRandomGenerator::global()->generate() % 255, QRandomGenerator::global()->generate() % 255, QRandomGenerator::global()->generate() % 255 ) );
 
 	pLayout->addWidget( m_pLabel, 0, Qt::AlignLeft );
 	pLayout->addWidget( m_pButton, 0, Qt::AlignLeft );
